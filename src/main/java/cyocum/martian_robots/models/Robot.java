@@ -6,10 +6,13 @@ public class Robot {
     private Integer curr_x;
     private Integer curr_y;
 
-    private CardinalDirection current_cd;
-
     private Integer facing_x;
     private Integer facing_y;
+
+    private Integer previous_x;
+    private Integer previous_y;
+
+    private CardinalDirection current_cd;
 
     public Robot(Integer start_x, Integer start_y, CardinalDirection start_cd) {
         curr_x = start_x;
@@ -18,8 +21,6 @@ public class Robot {
 
         facing();
     }
-
-
 
     private void facing() {
         switch(current_cd) {
@@ -47,6 +48,7 @@ public class Robot {
             case LEFT -> turnLeft();
             case RIGHT -> turnRight();
             case FORWARD -> moveForward();
+            case NOOP -> {}
         }
     }
 
@@ -68,6 +70,9 @@ Right is y + 1
 */
 
     private void moveForward() {
+        previous_x = Integer.valueOf(curr_x);
+        previous_y = Integer.valueOf(curr_y);
+
         curr_x = Integer.valueOf(facing_x);
         curr_y = Integer.valueOf(facing_y);
 
@@ -116,11 +121,16 @@ Right is y + 1
                 facing_x = Integer.valueOf(curr_x);
                 facing_y = curr_y - 1;
             }
+            case WEST -> {
+                current_cd = CardinalDirection.NORTH;
+                facing_x = Integer.valueOf(curr_x);
+                facing_y = curr_y + 1;
+            }
         }
     }
 
-    Boolean isLost() {
-        return curr_x < 0 || curr_y < 0;
+    public Boolean isLost(Integer x_bound, Integer y_bound) {
+        return (curr_x < 0 || curr_y < 0) || (curr_x > x_bound || curr_y > y_bound);
     }
 
     public String toString() {

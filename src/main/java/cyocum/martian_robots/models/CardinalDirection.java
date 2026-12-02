@@ -1,11 +1,27 @@
 package cyocum.martian_robots.models;
 
 public enum CardinalDirection {
-    NORTH('N'),
-    SOUTH('S'),
-    EAST('E'),
-    WEST('W');
+    NORTH,
+    SOUTH,
+    EAST,
+    WEST;
 
-    CardinalDirection(Character c) {
+    public static CardinalDirection fromChar(Character c) {
+        switch(c) {
+            case 'N' -> {
+                return CardinalDirection.NORTH;
+            }
+            case 'S' -> {
+                return CardinalDirection.SOUTH;
+            }
+            case 'E' -> {
+                return CardinalDirection.EAST;
+            }
+            case 'W' -> {
+                return CardinalDirection.WEST;
+            }
+        }
+
+        return CardinalDirection.NORTH;
     }
 }

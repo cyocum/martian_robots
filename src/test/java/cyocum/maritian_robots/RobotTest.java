@@ -6,6 +6,7 @@ import cyocum.martian_robots.models.Robot;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
     /*               N
                (50x, 50y)
@@ -116,5 +117,23 @@ public class RobotTest {
         robot.executeInstruction(Instruction.FORWARD);
 
         assertEquals("(0, 1, -1, 1, WEST)", robot.toString());
+    }
+
+    @Test
+    void robotIsLost() {
+        Robot robot = new Robot(5, 5, CardinalDirection.NORTH);
+        assertTrue(robot.isLost(2, 2));
+    }
+
+    @Test
+    void robotIsLostNegativeX() {
+        Robot robot = new Robot(-1, 5, CardinalDirection.NORTH);
+        assertTrue(robot.isLost(5, 5));
+    }
+
+    @Test
+    void robotIsLostNegativeY() {
+        Robot robot = new Robot(1, -5, CardinalDirection.NORTH);
+        assertTrue(robot.isLost(5, 5));
     }
 }

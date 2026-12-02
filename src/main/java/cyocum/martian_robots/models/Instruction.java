@@ -1,11 +1,24 @@
 package cyocum.martian_robots.models;
 
 public enum Instruction {
-    LEFT('L'),
-    RIGHT('R'),
-    FORWARD('F');
+    LEFT,
+    RIGHT,
+    FORWARD,
+    NOOP;
 
-    private Instruction(Character c) {
+    public static Instruction fromString(String c) {
+        switch(c) {
+            case "R" -> {
+                return Instruction.RIGHT;
+            }
+            case "L" -> {
+                return Instruction.LEFT;
+            }
+            case "F" -> {
+                return Instruction.FORWARD;
+            }
+        }
 
+        return Instruction.NOOP;
     }
 }
