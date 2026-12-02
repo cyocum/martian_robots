@@ -1,0 +1,101 @@
+package cyocum.martian_robots.models;
+
+
+
+public class Robot {
+    private Integer curr_x;
+    private Integer curr_y;
+
+    private CardinalDirection current_cd;
+
+    private Integer facing_x;
+    private Integer facing_y;
+
+    public Robot(Integer start_x, Integer start_y, CardinalDirection start_cd) {
+        curr_x = start_x;
+        curr_y = start_y;
+        current_cd = start_cd;
+
+        facing();
+    }
+
+
+
+    private void facing() {
+        switch(current_cd) {
+            case NORTH:
+                facing_y = curr_y + 1;
+                facing_x = Integer.valueOf(curr_x);
+                break;
+            case SOUTH:
+                facing_y = curr_y - 1;
+                facing_x = Integer.valueOf(curr_x);
+                break;
+            case EAST:
+                facing_y = curr_y + 1;
+                facing_x = curr_x + 1;
+                break;
+            case WEST:
+                facing_y = Integer.valueOf(curr_y);
+                facing_x = curr_x + 1;
+                break;
+        }
+    }
+
+
+
+    public void executeTurn(Instruction i) {
+        switch(i) {
+            case LEFT -> {
+                turnLeft();
+            }
+        }
+    }
+
+    /* if facing north:
+Left is always facing x - 1
+Right is always facing x + 1
+
+        if facing south:
+Left is always facing x + 1, y + 1
+Right is always facing x - 1
+
+        if facing east:
+Left is y + 1
+Right y - 1
+
+        if facing west:
+Left is y - 1
+Right is y + 1
+*/
+
+    private void turnLeft() {
+        switch(current_cd) {
+            case NORTH -> {
+                current_cd = CardinalDirection.WEST;
+                facing_x = curr_x - 1;
+                facing_y = Integer.valueOf(curr_y);
+            }
+            case SOUTH -> {
+                current_cd = CardinalDirection.EAST;
+                facing_x = curr_x + 1;
+                facing_y = curr_y + 1;
+            }
+            case EAST -> {
+                current_cd = CardinalDirection.NORTH;
+                facing_x = Integer.valueOf(curr_x);
+                facing_y = curr_y + 1;
+            }
+            case WEST -> {
+                current_cd = CardinalDirection.SOUTH;
+                facing_x = Integer.valueOf(curr_x);
+                facing_y = curr_y - 1;
+            }
+        }
+
+    }
+
+    public String toString() {
+        return String.format("(%d, %d, %d, %d, %s)", curr_x, curr_y, facing_x, facing_y, current_cd);
+    }
+}
