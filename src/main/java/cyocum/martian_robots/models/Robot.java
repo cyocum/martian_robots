@@ -46,9 +46,8 @@ public class Robot {
 
     public void executeTurn(Instruction i) {
         switch(i) {
-            case LEFT -> {
-                turnLeft();
-            }
+            case LEFT -> turnLeft();
+            case RIGHT -> turnRight();
         }
     }
 
@@ -92,7 +91,26 @@ Right is y + 1
                 facing_y = curr_y - 1;
             }
         }
+    }
 
+    private void turnRight() {
+        switch(current_cd) {
+            case NORTH -> {
+                current_cd = CardinalDirection.EAST;
+                facing_x = curr_x + 1;
+                facing_y = Integer.valueOf(curr_y);
+            }
+            case SOUTH -> {
+                current_cd = CardinalDirection.WEST;
+                facing_x = curr_x - 1;
+                facing_y = Integer.valueOf(curr_y);
+            }
+            case EAST -> {
+                current_cd = CardinalDirection.SOUTH;
+                facing_x = Integer.valueOf(curr_x);
+                facing_y = curr_y - 1;
+            }
+        }
     }
 
     public String toString() {

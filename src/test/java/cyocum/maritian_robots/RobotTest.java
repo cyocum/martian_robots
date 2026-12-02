@@ -7,26 +7,24 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class RobotTest {
-
     /*               N
                (50x, 50y)
    y   (0x, 2y)  (1x, 2y) (2x, 2y)
-W  y   (0x, 1y)  (1x, 1y) (2x, 2y)  E
-   y   (0x, 0y)  (1x, 0y) (1x, 1y)
+W  y   (0x, 1y)  (1x, 1y) (2x, 1y)  E
+   y   (0x, 0y)  (1x, 0y) (2x, 0y)
   )
       x      x
                   S
 
-
  */
+
+public class RobotTest {
 
     @Test
     void turnRobotLeftFromNorth() {
         Robot robot = new Robot(1, 1, CardinalDirection.NORTH);
 
         robot.executeTurn(Instruction.LEFT);
-        //"(%d, %d, %d, %d, %s)", curr_x, curr_y, facing_x, facing_y, current_cd)
         assertEquals("(1, 1, 0, 1, WEST)", robot.toString());
     }
 
@@ -53,6 +51,33 @@ W  y   (0x, 1y)  (1x, 1y) (2x, 2y)  E
         Robot robot = new Robot(1, 1, CardinalDirection.WEST);
 
         robot.executeTurn(Instruction.LEFT);
+
+        assertEquals("(1, 1, 1, 0, SOUTH)", robot.toString());
+    }
+
+    @Test
+    void turnRobotRightFromNorth() {
+        Robot robot = new Robot(1, 1, CardinalDirection.NORTH);
+
+        robot.executeTurn(Instruction.RIGHT);
+
+        assertEquals("(1, 1, 2, 1, EAST)", robot.toString());
+    }
+
+    @Test
+    void turnRobotRightFromSouth() {
+        Robot robot = new Robot(1, 1, CardinalDirection.SOUTH);
+
+        robot.executeTurn(Instruction.RIGHT);
+
+        assertEquals("(1, 1, 0, 1, WEST)", robot.toString());
+    }
+
+    @Test
+    void turnRobotRightFromEast() {
+        Robot robot = new Robot(1, 1, CardinalDirection.EAST);
+
+        robot.executeTurn(Instruction.RIGHT);
 
         assertEquals("(1, 1, 1, 0, SOUTH)", robot.toString());
     }
