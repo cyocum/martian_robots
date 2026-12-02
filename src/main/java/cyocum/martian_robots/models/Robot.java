@@ -32,22 +32,21 @@ public class Robot {
                 facing_x = Integer.valueOf(curr_x);
                 break;
             case EAST:
-                facing_y = curr_y + 1;
+                facing_y = Integer.valueOf(curr_y);
                 facing_x = curr_x + 1;
                 break;
             case WEST:
                 facing_y = Integer.valueOf(curr_y);
-                facing_x = curr_x + 1;
+                facing_x = curr_x - 1;
                 break;
         }
     }
 
-
-
-    public void executeTurn(Instruction i) {
+    public void executeInstruction(Instruction i) {
         switch(i) {
             case LEFT -> turnLeft();
             case RIGHT -> turnRight();
+            case FORWARD -> moveForward();
         }
     }
 
@@ -67,6 +66,13 @@ Right y - 1
 Left is y - 1
 Right is y + 1
 */
+
+    private void moveForward() {
+        curr_x = Integer.valueOf(facing_x);
+        curr_y = Integer.valueOf(facing_y);
+
+        facing();
+    }
 
     private void turnLeft() {
         switch(current_cd) {
@@ -111,6 +117,10 @@ Right is y + 1
                 facing_y = curr_y - 1;
             }
         }
+    }
+
+    Boolean isLost() {
+        return curr_x < 0 || curr_y < 0;
     }
 
     public String toString() {
