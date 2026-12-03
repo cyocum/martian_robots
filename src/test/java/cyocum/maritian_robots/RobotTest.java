@@ -5,6 +5,8 @@ import cyocum.martian_robots.models.Instruction;
 import cyocum.martian_robots.models.Robot;
 import org.junit.jupiter.api.Test;
 
+import java.util.Collections;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -25,7 +27,7 @@ public class RobotTest {
     void turnRobotLeftFromNorth() {
         Robot robot = new Robot(1, 1, CardinalDirection.NORTH);
 
-        robot.executeInstruction(Instruction.LEFT);
+        robot.executeInstruction(Instruction.LEFT, Collections.emptyList());
         assertEquals("(1, 1, 0, 1, WEST)", robot.toString());
     }
 
@@ -33,7 +35,7 @@ public class RobotTest {
     void turnRobotLeftFromSouth() {
         Robot robot = new Robot(1, 1, CardinalDirection.SOUTH);
 
-        robot.executeInstruction(Instruction.LEFT);
+        robot.executeInstruction(Instruction.LEFT, Collections.emptyList());
 
         assertEquals("(1, 1, 2, 2, EAST)", robot.toString());
     }
@@ -42,7 +44,7 @@ public class RobotTest {
     void turnRobotLeftFromEast() {
         Robot robot = new Robot(1, 1, CardinalDirection.EAST);
 
-        robot.executeInstruction(Instruction.LEFT);
+        robot.executeInstruction(Instruction.LEFT, Collections.emptyList());
 
         assertEquals("(1, 1, 1, 2, NORTH)", robot.toString());
     }
@@ -51,7 +53,7 @@ public class RobotTest {
     void turnRobotLeftFromWest() {
         Robot robot = new Robot(1, 1, CardinalDirection.WEST);
 
-        robot.executeInstruction(Instruction.LEFT);
+        robot.executeInstruction(Instruction.LEFT, Collections.emptyList());
 
         assertEquals("(1, 1, 1, 0, SOUTH)", robot.toString());
     }
@@ -60,7 +62,7 @@ public class RobotTest {
     void turnRobotRightFromNorth() {
         Robot robot = new Robot(1, 1, CardinalDirection.NORTH);
 
-        robot.executeInstruction(Instruction.RIGHT);
+        robot.executeInstruction(Instruction.RIGHT, Collections.emptyList());
 
         assertEquals("(1, 1, 2, 1, EAST)", robot.toString());
     }
@@ -69,7 +71,7 @@ public class RobotTest {
     void turnRobotRightFromSouth() {
         Robot robot = new Robot(1, 1, CardinalDirection.SOUTH);
 
-        robot.executeInstruction(Instruction.RIGHT);
+        robot.executeInstruction(Instruction.RIGHT, Collections.emptyList());
 
         assertEquals("(1, 1, 0, 1, WEST)", robot.toString());
     }
@@ -78,7 +80,7 @@ public class RobotTest {
     void turnRobotRightFromEast() {
         Robot robot = new Robot(1, 1, CardinalDirection.EAST);
 
-        robot.executeInstruction(Instruction.RIGHT);
+        robot.executeInstruction(Instruction.RIGHT, Collections.emptyList());
 
         assertEquals("(1, 1, 1, 0, SOUTH)", robot.toString());
     }
@@ -87,7 +89,7 @@ public class RobotTest {
     void moveRobotForwardToNorth() {
         Robot robot = new Robot(1, 1, CardinalDirection.NORTH);
 
-        robot.executeInstruction(Instruction.FORWARD);
+        robot.executeInstruction(Instruction.FORWARD, Collections.emptyList());
 
         assertEquals("(1, 2, 1, 3, NORTH)", robot.toString());
     }
@@ -96,7 +98,7 @@ public class RobotTest {
     void moveRobotForwardToSouth() {
         Robot robot = new Robot(1, 1, CardinalDirection.SOUTH);
 
-        robot.executeInstruction(Instruction.FORWARD);
+        robot.executeInstruction(Instruction.FORWARD, Collections.emptyList());
 
         assertEquals("(1, 0, 1, -1, SOUTH)", robot.toString());
     }
@@ -105,7 +107,7 @@ public class RobotTest {
     void moveRobotForwardToEast() {
         Robot robot = new Robot(1, 1, CardinalDirection.EAST);
 
-        robot.executeInstruction(Instruction.FORWARD);
+        robot.executeInstruction(Instruction.FORWARD, Collections.emptyList());
 
         assertEquals("(2, 1, 3, 1, EAST)", robot.toString());
     }
@@ -114,7 +116,7 @@ public class RobotTest {
     void moveRobotForwardToWest() {
         Robot robot = new Robot(1, 1, CardinalDirection.WEST);
 
-        robot.executeInstruction(Instruction.FORWARD);
+        robot.executeInstruction(Instruction.FORWARD, Collections.emptyList());
 
         assertEquals("(0, 1, -1, 1, WEST)", robot.toString());
     }

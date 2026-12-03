@@ -1,6 +1,8 @@
 package cyocum.martian_robots.models;
 
 
+import java.util.AbstractMap;
+import java.util.List;
 
 public class Robot {
     private Integer curr_x;
@@ -43,11 +45,15 @@ public class Robot {
         }
     }
 
-    public void executeInstruction(Instruction i) {
+    public void executeInstruction(Instruction i,List<AbstractMap.SimpleImmutableEntry<Integer, Integer>> smells) {
         switch(i) {
             case LEFT -> turnLeft();
             case RIGHT -> turnRight();
-            case FORWARD -> moveForward();
+            case FORWARD -> {
+                if(!this.sniff(smells)) {
+                    moveForward();
+                }
+            }
             case NOOP -> {}
         }
     }
@@ -135,5 +141,16 @@ Right is y + 1
 
     public String toString() {
         return String.format("(%d, %d, %d, %d, %s)", curr_x, curr_y, facing_x, facing_y, current_cd);
+    }
+
+    public AbstractMap.SimpleImmutableEntry<Integer, Integer> lastKnownPosition() {
+        return new AbstractMap.SimpleImmutableEntry<>(previous_x, previous_y);
+    }
+
+    public Boolean sniff(List<AbstractMap.SimpleImmutableEntry<Integer, Integer>> smells) {
+        AbstractMap.SimpleImmutableEntry<Integer, Integer> curr_pair =
+                new AbstractMap.SimpleImmutableEntry<>(this.curr_x, this.curr_y);
+
+        return smells.contains(curr_pair);
     }
 }
