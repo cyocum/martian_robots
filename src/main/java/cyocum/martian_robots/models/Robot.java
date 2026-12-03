@@ -1,6 +1,5 @@
 package cyocum.martian_robots.models;
 
-
 import java.util.AbstractMap;
 import java.util.List;
 

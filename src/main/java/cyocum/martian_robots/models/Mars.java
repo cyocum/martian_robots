@@ -1,5 +1,6 @@
 package cyocum.martian_robots.models;
 
+import cyocum.martian_robots.exception.XYBoundsException;
 import cyocum.martian_robots.models.Robot;
 import cyocum.martian_robots.models.CardinalDirection;
 
@@ -29,6 +30,10 @@ public class Mars {
         this.x_bound = x_bound;
         this.y_bound = y_bound;
 
+        if(x_bound > 50 || y_bound > 50) {
+            throw new XYBoundsException(x_bound, y_bound);
+        }
+
         this.smells = new ArrayList<>();
     }
 
@@ -45,12 +50,14 @@ public class Mars {
             return "";
         }
 
-        List<String> single_instruction = Arrays.asList(str_instructions.split(""));
-
-        Deque<Instruction> instructions = single_instruction
-                .stream()
+        Deque<Instruction> instructions = Arrays
+                .stream(str_instructions.split(""))
                 .map(Instruction::fromString)
                 .collect(Collectors.toCollection(ArrayDeque::new));
+
+        if(instructions.size() > 100) {
+            return "More than 100 instructions. Bailing.";
+        }
 
         while(!instructions.isEmpty()) {
             Instruction curr_instruction = instructions.pop();

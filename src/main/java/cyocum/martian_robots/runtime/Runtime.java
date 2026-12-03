@@ -21,7 +21,7 @@ public class Runtime {
 
         for(AbstractMap.SimpleImmutableEntry<Robot, String> entry : foo) {
             mars.placeRobot(entry.getKey());
-            mars.executeInstructions(entry.getValue());
+            IO.println(mars.executeInstructions(entry.getValue()));
         }
     }
 
@@ -42,8 +42,8 @@ public class Runtime {
 
             foo.add(entry);
 
-            commands.remove(0);
-            commands.remove(1);
+            commands.removeFirst();
+            commands.removeFirst();
         }
 
         return foo;

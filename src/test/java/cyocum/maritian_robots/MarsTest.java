@@ -1,5 +1,6 @@
 package cyocum.maritian_robots;
 
+import cyocum.martian_robots.exception.XYBoundsException;
 import cyocum.martian_robots.models.CardinalDirection;
 import cyocum.martian_robots.models.Mars;
 import cyocum.martian_robots.models.Robot;
@@ -19,6 +20,27 @@ W  y   (0x, 1y)  (1x, 1y) (2x, 1y)  E
  */
 
 public class MarsTest {
+
+    @Test
+    void marsTooBig() {
+        assertThrows(XYBoundsException.class, () -> {
+            Mars mars = new Mars(51, 51);
+        });
+    }
+
+    @Test
+    void tooManyInstructions() {
+        Mars mars = new Mars(5, 5);
+        Robot robot = new Robot(1, 1, CardinalDirection.NORTH);
+
+        mars.placeRobot(robot);
+
+        String outcome = mars.executeInstructions
+                ("FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF");
+
+        assertEquals("More than 100 instructions. Bailing.", outcome);
+    }
+
     @Test
     void NOOPInstruction() {
         Mars mars = new Mars(5, 5);

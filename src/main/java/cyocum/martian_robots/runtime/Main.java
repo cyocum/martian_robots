@@ -22,6 +22,6 @@ public class Main {
        lines.removeFirst();
 
        Runtime runtime = new Runtime(coords);
-
+       runtime.executeSim(lines);
    }
 }

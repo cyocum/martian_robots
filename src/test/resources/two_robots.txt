@@ -1,0 +1,5 @@
+5 5
+1 1 N
+FFFRF
+1 1 E
+FFRF
