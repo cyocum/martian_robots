@@ -64,10 +64,10 @@ public class Mars {
 
             if(current_robot.isLost(this.x_bound, this.y_bound)) {
                 smells.add(current_robot.lastKnownPosition());
-                return current_robot.toDebugString() + " L";
+                return current_robot.toString() + " L";
             }
         }
 
-        return current_robot.toDebugString();
+        return current_robot.toString();
     }
 }

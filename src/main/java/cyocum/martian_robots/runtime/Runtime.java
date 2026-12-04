@@ -26,7 +26,7 @@ public class Runtime {
     }
 
     public List<AbstractMap.SimpleImmutableEntry<Robot, String>> parseCommands(List<String> commands) {
-        List<AbstractMap.SimpleImmutableEntry<Robot, String>> foo = new ArrayList<>();
+        List<AbstractMap.SimpleImmutableEntry<Robot, String>> pairs = new ArrayList<>();
 
         while(!commands.isEmpty()) {
             String robot_place_coords = commands.get(0);
@@ -40,12 +40,12 @@ public class Runtime {
             AbstractMap.SimpleImmutableEntry<Robot, String> entry =
                     new AbstractMap.SimpleImmutableEntry<>(new Robot(x_coord, y_coord, card_direction), instructions);
 
-            foo.add(entry);
+            pairs.add(entry);
 
             commands.removeFirst();
             commands.removeFirst();
         }
 
-        return foo;
+        return pairs;
     }
 }

@@ -144,7 +144,7 @@ Right is y + 1
 
     @Override
     public String toString() {
-        return String.format("%d, %d, %s", curr_x, curr_y, current_cd);
+        return String.format("%d %d %s", curr_x, curr_y, current_cd);
     }
 
     public AbstractMap.SimpleImmutableEntry<Integer, Integer> lastKnownPosition() {
