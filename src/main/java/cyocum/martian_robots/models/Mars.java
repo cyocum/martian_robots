@@ -1,8 +1,6 @@
 package cyocum.martian_robots.models;
 
 import cyocum.martian_robots.exception.XYBoundsException;
-import cyocum.martian_robots.models.Robot;
-import cyocum.martian_robots.models.CardinalDirection;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -66,10 +64,10 @@ public class Mars {
 
             if(current_robot.isLost(this.x_bound, this.y_bound)) {
                 smells.add(current_robot.lastKnownPosition());
-                return current_robot.toString() + " L";
+                return current_robot.toDebugString() + " L";
             }
         }
 
-        return current_robot.toString();
+        return current_robot.toDebugString();
     }
 }

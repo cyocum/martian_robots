@@ -28,7 +28,7 @@ public class RobotTest {
         Robot robot = new Robot(1, 1, CardinalDirection.NORTH);
 
         robot.executeInstruction(Instruction.LEFT, Collections.emptyList());
-        assertEquals("(1, 1, 0, 1, WEST)", robot.toString());
+        assertEquals("(1, 1, 0, 1, W)", robot.toDebugString());
     }
 
     @Test
@@ -37,7 +37,7 @@ public class RobotTest {
 
         robot.executeInstruction(Instruction.LEFT, Collections.emptyList());
 
-        assertEquals("(1, 1, 2, 2, EAST)", robot.toString());
+        assertEquals("(1, 1, 2, 2, E)", robot.toDebugString());
     }
 
     @Test
@@ -46,7 +46,7 @@ public class RobotTest {
 
         robot.executeInstruction(Instruction.LEFT, Collections.emptyList());
 
-        assertEquals("(1, 1, 1, 2, NORTH)", robot.toString());
+        assertEquals("(1, 1, 1, 2, N)", robot.toDebugString());
     }
 
     @Test
@@ -55,7 +55,7 @@ public class RobotTest {
 
         robot.executeInstruction(Instruction.LEFT, Collections.emptyList());
 
-        assertEquals("(1, 1, 1, 0, SOUTH)", robot.toString());
+        assertEquals("(1, 1, 1, 0, S)", robot.toDebugString());
     }
 
     @Test
@@ -64,7 +64,7 @@ public class RobotTest {
 
         robot.executeInstruction(Instruction.RIGHT, Collections.emptyList());
 
-        assertEquals("(1, 1, 2, 1, EAST)", robot.toString());
+        assertEquals("(1, 1, 2, 1, E)", robot.toDebugString());
     }
 
     @Test
@@ -73,7 +73,7 @@ public class RobotTest {
 
         robot.executeInstruction(Instruction.RIGHT, Collections.emptyList());
 
-        assertEquals("(1, 1, 0, 1, WEST)", robot.toString());
+        assertEquals("(1, 1, 0, 1, W)", robot.toDebugString());
     }
 
     @Test
@@ -82,7 +82,7 @@ public class RobotTest {
 
         robot.executeInstruction(Instruction.RIGHT, Collections.emptyList());
 
-        assertEquals("(1, 1, 1, 0, SOUTH)", robot.toString());
+        assertEquals("(1, 1, 1, 0, S)", robot.toDebugString());
     }
 
     @Test
@@ -91,7 +91,7 @@ public class RobotTest {
 
         robot.executeInstruction(Instruction.FORWARD, Collections.emptyList());
 
-        assertEquals("(1, 2, 1, 3, NORTH)", robot.toString());
+        assertEquals("(1, 2, 1, 3, N)", robot.toDebugString());
     }
 
     @Test
@@ -100,7 +100,7 @@ public class RobotTest {
 
         robot.executeInstruction(Instruction.FORWARD, Collections.emptyList());
 
-        assertEquals("(1, 0, 1, -1, SOUTH)", robot.toString());
+        assertEquals("(1, 0, 1, -1, S)", robot.toDebugString());
     }
 
     @Test
@@ -109,7 +109,7 @@ public class RobotTest {
 
         robot.executeInstruction(Instruction.FORWARD, Collections.emptyList());
 
-        assertEquals("(2, 1, 3, 1, EAST)", robot.toString());
+        assertEquals("(2, 1, 3, 1, E)", robot.toDebugString());
     }
 
     @Test
@@ -118,7 +118,7 @@ public class RobotTest {
 
         robot.executeInstruction(Instruction.FORWARD, Collections.emptyList());
 
-        assertEquals("(0, 1, -1, 1, WEST)", robot.toString());
+        assertEquals("(0, 1, -1, 1, W)", robot.toDebugString());
     }
 
     @Test

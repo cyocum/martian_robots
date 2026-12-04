@@ -138,8 +138,13 @@ Right is y + 1
         return (curr_x < 0 || curr_y < 0) || (curr_x > x_bound || curr_y > y_bound);
     }
 
-    public String toString() {
+    public String toDebugString() {
         return String.format("(%d, %d, %d, %d, %s)", curr_x, curr_y, facing_x, facing_y, current_cd);
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%d, %d, %s", curr_x, curr_y, current_cd);
     }
 
     public AbstractMap.SimpleImmutableEntry<Integer, Integer> lastKnownPosition() {

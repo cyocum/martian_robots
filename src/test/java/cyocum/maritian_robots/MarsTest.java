@@ -51,7 +51,7 @@ public class MarsTest {
         mars.executeInstructions("");
 
         assertFalse(robot.isLost(5, 5));
-        assertEquals("(1, 1, 1, 2, NORTH)", robot.toString());
+        assertEquals("(1, 1, 1, 2, N)", robot.toDebugString());
     }
 
     @Test
@@ -64,7 +64,7 @@ public class MarsTest {
         mars.executeInstructions(null);
 
         assertFalse(robot.isLost(5, 5));
-        assertEquals("(1, 1, 1, 2, NORTH)", robot.toString());
+        assertEquals("(1, 1, 1, 2, N)", robot.toDebugString());
     }
 
     @Test
@@ -77,7 +77,7 @@ public class MarsTest {
         mars.executeInstructions("F");
 
         assertFalse(robot.isLost(5, 5));
-        assertEquals("(1, 2, 1, 3, NORTH)", robot.toString());
+        assertEquals("(1, 2, 1, 3, N)", robot.toDebugString());
     }
 
     @Test
@@ -90,7 +90,7 @@ public class MarsTest {
         mars.executeInstructions("R");
 
         assertFalse(robot.isLost(5, 5));
-        assertEquals("(1, 1, 2, 1, EAST)", robot.toString());
+        assertEquals("(1, 1, 2, 1, E)", robot.toDebugString());
     }
 
     @Test
@@ -103,7 +103,7 @@ public class MarsTest {
         mars.executeInstructions("L");
 
         assertFalse(robot.isLost(5, 5));
-        assertEquals("(1, 1, 0, 1, WEST)", robot.toString());
+        assertEquals("(1, 1, 0, 1, W)", robot.toDebugString());
     }
 
     @Test
@@ -116,7 +116,7 @@ public class MarsTest {
         mars.executeInstructions("RL");
 
         assertFalse(robot.isLost(5, 5));
-        assertEquals("(1, 1, 1, 2, NORTH)", robot.toString());
+        assertEquals("(1, 1, 1, 2, N)", robot.toDebugString());
     }
 
     @Test
@@ -129,7 +129,7 @@ public class MarsTest {
         mars.executeInstructions("LR");
 
         assertFalse(robot.isLost(5, 5));
-        assertEquals("(1, 1, 1, 2, NORTH)", robot.toString());
+        assertEquals("(1, 1, 1, 2, N)", robot.toDebugString());
     }
 
     @Test
@@ -142,7 +142,7 @@ public class MarsTest {
         mars.executeInstructions("LRF");
 
         assertFalse(robot.isLost(5, 5));
-        assertEquals("(1, 2, 1, 3, NORTH)", robot.toString());
+        assertEquals("(1, 2, 1, 3, N)", robot.toDebugString());
     }
 
     @Test
@@ -155,7 +155,7 @@ public class MarsTest {
         mars.executeInstructions("LLFF");
 
         assertTrue(robot.isLost(2, 2));
-        assertEquals("(1, -1, 1, -2, SOUTH)", robot.toString());
+        assertEquals("(1, -1, 1, -2, S)", robot.toDebugString());
       }
 
       @Test
@@ -167,13 +167,13 @@ public class MarsTest {
           mars.executeInstructions("FF");
 
           assertTrue(robot1.isLost(2, 2));
-          assertEquals("(1, 3, 1, 4, NORTH)", robot1.toString());
+          assertEquals("(1, 3, 1, 4, N)", robot1.toDebugString());
 
           Robot robot2 = new Robot(1, 0, CardinalDirection.NORTH);
           mars.placeRobot(robot2);
 
           mars.executeInstructions("FF");
           assertFalse(robot2.isLost(2, 2));
-          assertEquals("(1, 2, 1, 3, NORTH)", robot2.toString());
+          assertEquals("(1, 2, 1, 3, N)", robot2.toDebugString());
     }
 }

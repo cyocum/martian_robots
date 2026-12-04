@@ -1,27 +1,32 @@
 package cyocum.martian_robots.models;
 
 public enum CardinalDirection {
-    NORTH,
-    SOUTH,
-    EAST,
-    WEST;
+    NORTH('N'),
+    SOUTH('S'),
+    EAST('E'),
+    WEST('W');
+
+    private final Character code;
+
+    CardinalDirection(Character c) {
+        this.code = c;
+    }
 
     public static CardinalDirection fromChar(Character c) {
-        switch(c) {
-            case 'N' -> {
-                return CardinalDirection.NORTH;
-            }
-            case 'S' -> {
-                return CardinalDirection.SOUTH;
-            }
-            case 'E' -> {
-                return CardinalDirection.EAST;
-            }
-            case 'W' -> {
-                return CardinalDirection.WEST;
-            }
+        if(c == null) {
+            throw new IllegalArgumentException("Cardinal Direction character cannot be null");
         }
 
-        return CardinalDirection.NORTH;
+        return switch(c) {
+            case 'N' -> NORTH;
+            case 'S' -> SOUTH;
+            case 'E' ->EAST;
+            case 'W' -> WEST;
+            default -> throw new IllegalArgumentException("Unknown direction: " + c);
+        };
+    }
+
+    public String toString() {
+        return String.valueOf(code);
     }
 }
